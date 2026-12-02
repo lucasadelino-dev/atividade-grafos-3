@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Alocação de horários de provas com coloração sequencial de grafos.">
+  <title>Horários de provas | Coloração de grafos</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="graph.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <p class="eyebrow">ALGORITMOS EM GRAFOS · PRÁTICA 03</p>
+      <h1>Horários de provas</h1>
+      <p>Monte os horários com coloração sequencial, sem sobrepor disciplinas em conflito.</p>
+    </header>
+
+    <section class="panel editor" aria-labelledby="editor-title">
+      <h2 id="editor-title">1. Cadastro</h2>
+      <p class="hint">Carregue um exemplo ou edite os campos abaixo. O algoritmo usa a ordem das linhas.</p>
+      <div class="presets" aria-label="Exemplos de grafos">
+        <button type="button" data-preset="cycle">Ciclo</button>
+        <button type="button" data-preset="interleaved">Coroa intercalada</button>
+        <button type="button" data-preset="grouped">Coroa agrupada</button>
+        <button type="button" id="clear" class="secondary">Limpar</button>
+      </div>
+      <form id="graph-form">
+        <div class="editor-grid">
+          <div>
+            <label for="disciplines">Disciplinas</label>
+            <small id="disciplines-hint">Uma disciplina por linha, na ordem desejada.</small>
+            <textarea id="disciplines" name="disciplines" rows="5" placeholder="Algoritmos&#10;Banco de Dados" aria-describedby="disciplines-hint"></textarea>
+          </div>
+          <div>
+            <label for="conflicts">Conflitos</label>
+            <small id="conflicts-hint">Um conflito por linha: Disciplina A | Disciplina B.</small>
+            <textarea id="conflicts" name="conflicts" rows="5" placeholder="Algoritmos | Banco de Dados" aria-describedby="conflicts-hint"></textarea>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="primary" type="submit">Gerar horários</button>
+          <p id="error" role="alert" hidden></p>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel results" id="results" aria-labelledby="result-title" tabindex="-1" hidden>
+      <header class="results-heading">
+        <div>
+          <p class="eyebrow">2. RESULTADO DA COLORAÇÃO GULOSA</p>
+          <h2 id="result-title"></h2>
+        </div>
+        <span class="status" id="status"></span>
+      </header>
+      <div class="metrics" aria-label="Totais da execução">
+        <div><strong id="vertices-total"></strong><span>disciplinas</span></div>
+        <div><strong id="edges-total"></strong><span>conflitos cadastrados</span></div>
+        <div><strong id="colors-total"></strong><span>horários usados</span></div>
+      </div>
+      <div class="tables">
+        <div>
+          <h3>Cores por disciplina</h3>
+          <div class="table-box"><table aria-label="Cores por disciplina"><thead><tr><th scope="col">Disciplina</th><th scope="col">Cor</th></tr></thead><tbody id="color-table"></tbody></table></div>
+        </div>
+        <div>
+          <h3>Distribuição das provas</h3>
+          <div class="table-box"><table aria-label="Distribuição das provas"><thead><tr><th scope="col">Horário</th><th scope="col">Disciplinas</th></tr></thead><tbody id="schedule-table"></tbody></table></div>
+        </div>
+      </div>
+      <details>
+        <summary id="check-summary"></summary>
+        <div class="table-box"><table aria-label="Verificação das arestas"><thead><tr><th scope="col">Conflito</th><th scope="col">Cores</th><th scope="col">Verificação</th></tr></thead><tbody id="check-table"></tbody></table></div>
+        <p id="no-edges" class="hint" hidden>Nenhuma aresta para verificar.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
